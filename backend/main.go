@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"github.com/gorilla/websocket"
+	"github.com/missivaeak/roster-wfc/backend/handlers"
 )
 
 var upgrader = websocket.Upgrader{}
@@ -15,7 +16,12 @@ func handleWebSocket(writer http.ResponseWriter, req *http.Request) {
 		log.Println(err)
 		return
 	}
-	defer conn.Close()
+
+	defer func() {
+		if err := conn.Close(); err != nil {
+			log.Println(err)
+		}
+	}()
 
 	for {
 		messageType, message, err := conn.ReadMessage()
@@ -24,9 +30,15 @@ func handleWebSocket(writer http.ResponseWriter, req *http.Request) {
 			return
 		}
 
+		log.Println("Received message: ", messageType)
 		log.Println("Received message:", string(message))
+		messageDown, err := handlers.Handle(message)
+		if err != nil {
+			log.Println(err)
+			return
+		}
 
-		if err := conn.WriteMessage(messageType, message); err != nil {
+		if err := conn.WriteMessage(messageType, messageDown); err != nil {
 			return
 		}
 	}

@@ -1,0 +1,3 @@
+packages:
+  - path: github.com/missivaeak/roster-wfc/backend/protocol
+    output_path: ../../frontend/src/types/protocol.ts
