@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"net/http"
 
@@ -24,21 +25,20 @@ func handleWebSocket(writer http.ResponseWriter, req *http.Request) {
 	}()
 
 	for {
-		messageType, message, err := conn.ReadMessage()
+		_, message, err := conn.ReadMessage()
 		if err != nil {
 			log.Println(err)
 			return
 		}
 
-		log.Println("Received message: ", messageType)
-		log.Println("Received message:", string(message))
-		messageDown, err := handlers.Handle(message)
+		fmt.Println("Received message:", string(message))
+		reply, err := handlers.Handle(message)
 		if err != nil {
-			log.Println(err)
+			fmt.Println("Error in handler: ", err)
 			return
 		}
 
-		if err := conn.WriteMessage(messageType, messageDown); err != nil {
+		if err := conn.WriteMessage(1, reply); err != nil {
 			return
 		}
 	}

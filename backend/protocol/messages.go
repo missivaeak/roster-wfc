@@ -4,34 +4,29 @@ package protocol
 
 //go:generate go tool tygo generate
 
-// PingMessageUp is a standard ping message
-type PingMessageUp struct {
-	Type string `json:"type" tstype:"'ping'"`
-	ID   string `json:"id"`
+// Message is the payload of an envelope
+type Message interface {
+	PingMessage | PongMessage | AckMessage
 }
 
-func (PingMessageUp) isMessageUp() {}
-
-// PongMessageUp is a standard pong message
-type PongMessageUp struct {
-	Type string `json:"type" tstype:"'pong'"`
-	ID   string `json:"id"`
+// Envelope is a JSON object that contains a message and a type and metadata
+type Envelope[T any] struct {
+	Type      string `json:"type"`
+	ID        string `json:"id"`
+	Direction string `json:"direction" tstype:"'up' | 'down'"`
+	Data      T      `json:"data" tstype:"T"`
 }
 
-func (PongMessageUp) isMessageUp() {}
+// PingMessage is a standard ping message
+type PingMessage struct{}
 
-// PingMessageDown is a standard ping message
-type PingMessageDown struct {
-	Type string `json:"type" tstype:"'ping'"`
-	ID   string `json:"id"`
+// PongMessage is a standard pong message
+type PongMessage struct{}
+
+// AckMessage is an acknowledgement, a positive no op message
+type AckMessage struct{}
+
+// ErrorMessage is some kind of negative response
+type ErrorMessage struct {
+	Text string
 }
-
-func (PingMessageDown) isMessageDown() {}
-
-// PongMessageDown is a standard pong message
-type PongMessageDown struct {
-	Type string `json:"type" tstype:"'pong'"`
-	ID   string `json:"id"`
-}
-
-func (PongMessageDown) isMessageDown() {}
