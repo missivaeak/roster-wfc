@@ -6,7 +6,7 @@ package protocol
 
 // Message is the payload of an envelope
 type Message interface {
-	PingMessage | PongMessage | AckMessage
+	PingMessage | PongMessage | AckMessage | ErrorMessage
 }
 
 // Envelope is a JSON object that contains a message and a type and metadata
