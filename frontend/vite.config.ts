@@ -12,4 +12,5 @@ export default defineConfig({
     outDir: "../static",
     emptyOutDir: true,
   },
+  root: "./src",
 });

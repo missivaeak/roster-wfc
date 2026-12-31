@@ -1,3 +1,28 @@
+import Sortable, { type Options } from "sortablejs";
 import "./style.css";
+import { assert } from "./utils/assert";
 
-document.querySelector<HTMLDivElement>("#app")!.innerHTML = `haejen`;
+function main() {
+  const rosterList = document.querySelector<HTMLUListElement>("#roster-list");
+  const availableList = document.querySelector<HTMLUListElement>("#available-list");
+
+  assert(rosterList);
+  assert(availableList);
+
+  const listClasses = "bg-gray-300 dark:bg-gray-600 rounded-lg h-120 grid grid-flow-col grid-rows-10 gap-4 p-2";
+  const listItemClasses = "bg-gray-100 dark:bg-gray-400 rounded-lg shadow-md grid content-center p-2";
+  rosterList.className = `${listClasses} slots-20-gray-200 dark:slots-20-gray-500`;
+  availableList.className = `${listClasses}`;
+
+  const options: Options = {
+    animation: 150,
+    group: "players",
+    ghostClass: "opacity-20",
+    chosenClass: "rotate-2",
+  };
+
+  Sortable.create(rosterList, options);
+  Sortable.create(availableList, options);
+}
+
+main();

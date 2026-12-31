@@ -1,2 +1,82 @@
 @import "tailwindcss";
 @source not "./types";
+
+@plugin "./slots.js";
+
+@utility slot-layout {
+  --slot-columns: max(1, round(up, calc(var(--slot-count) / 10), 1));
+  grid-template-columns: repeat(var(--slot-columns), minmax(0, 1fr));
+  position: relative;
+  isolation: isolate;
+
+  /* Each tile includes half the grid gap on every side. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--slot-color);
+    --pad: calc(var(--spacing) * 2);
+    --center: calc(var(--pad) + var(--radius-lg));
+    --far: calc(100% - var(--center));
+    --edge: transparent var(--pad), black var(--pad) calc(100% - var(--pad)), transparent 0;
+    --strip: transparent var(--center), black var(--center) var(--far), transparent 0;
+    --corner: black calc(var(--radius-lg) - 0.5px), transparent calc(var(--radius-lg) + 0.5px);
+
+    /* Clip the joined center strips and corner circles to the padded tile. */
+    mask-image:
+      linear-gradient(to right, var(--edge)),
+      linear-gradient(to bottom, var(--edge)),
+      linear-gradient(to right, var(--strip)),
+      linear-gradient(to bottom, var(--strip)),
+      radial-gradient(circle at var(--center) var(--center), var(--corner)),
+      radial-gradient(circle at var(--far) var(--center), var(--corner)),
+      radial-gradient(circle at var(--center) var(--far), var(--corner)),
+      radial-gradient(circle at var(--far) var(--far), var(--corner));
+    mask-composite: intersect, intersect, add, add, add, add, add, add;
+    --column-width: calc(100% / var(--slot-columns));
+    mask-size: var(--column-width) 10%;
+    mask-repeat: repeat;
+
+    /* Hide unused rows only in the last column. */
+    --last-start: calc(100% - var(--column-width));
+    --last-height: calc((var(--slot-count) - (var(--slot-columns) - 1) * 10) * 10%);
+    clip-path: polygon(
+      0 0, 100% 0, 100% var(--last-height),
+      var(--last-start) var(--last-height), var(--last-start) 100%, 0 100%
+    );
+  }
+}
+
+@keyframes slide-right {
+  from {
+    background-position: 0 0;
+  }
+
+  50% {
+    background-position: 100% 0;
+
+  }
+
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.throb {
+  position:relative;
+
+  &::before {
+    @apply rounded-lg;
+    background: linear-gradient(130deg ,transparent 0%, #33333318 50%, transparent 100%);
+    background-position: 0 0;
+    background-size: 200% 100%;
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    animation: slide-right 1s linear infinite;
+  }
+}
