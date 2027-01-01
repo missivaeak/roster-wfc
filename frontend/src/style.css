@@ -57,12 +57,17 @@
 
 .throb {
   position:relative;
-  /*
-   * Another unused way to stagger the effect, this looks randomish
-   * --normalised-value: calc(0.5 + 0.5 * sin(sibling-index() * 342.06184 + 23.434));
-   * --offset: calc(var(--normalised-value) * 200%);
-   */
-  --offset: calc(sibling-index() * 10%);
+
+  --offset: 0%;
+
+  @supports (width: calc(sibling-index() * 1px)) {
+    /*
+    * Another unused way to stagger the effect, this looks randomish
+    * --normalised-value: calc(0.5 + 0.5 * sin(sibling-index() * 342.06184 + 23.434));
+    * --offset: calc(var(--normalised-value) * 200%);
+    */
+    --offset: calc(sibling-index() * 10%);
+  }
 
   @apply rounded-lg bg-gray-100 dark:bg-gray-500 shadow-md flex items-center;
   --throb-colour: light-dark(#33333318, #ffffff33);
