@@ -50,27 +50,27 @@
 }
 
 @keyframes slide-right {
-  from {
-    background-position: 0 0;
-  }
-
-  50% {
-    background-position: 100% 0;
-
-  }
-
   to {
-    background-position: 200% 0;
+    background-position: calc(200% + var(--offset)) 0;
   }
 }
 
 .throb {
   position:relative;
+  /*
+   * Another unused way to stagger the effect, this looks randomish
+   * --normalised-value: calc(0.5 + 0.5 * sin(sibling-index() * 342.06184 + 23.434));
+   * --offset: calc(var(--normalised-value) * 200%);
+   */
+  --offset: calc(sibling-index() * 10%);
+
+  @apply rounded-lg bg-gray-100 dark:bg-gray-500 shadow-md flex items-center;
+  --throb-colour: prefer;
 
   &::before {
     @apply rounded-lg;
-    background: linear-gradient(130deg ,transparent 0%, #33333318 50%, transparent 100%);
-    background-position: 0 0;
+    background: linear-gradient(130deg ,transparent 0%, #77777799 50%, transparent 100%);
+    background-position: var(--offset) 0;
     background-size: 200% 100%;
     content: "";
     position: absolute;
@@ -78,5 +78,13 @@
     height: 100%;
     pointer-events: none;
     animation: slide-right 1s linear infinite;
+  }
+
+  *:nth-child(1) {
+    @apply bg-gray-200 dark:bg-gray-400 rounded-full h-3/5 aspect-square m-2;
+  }
+
+  *:nth-child(2) {
+    @apply bg-gray-200 dark:bg-gray-400 rounded-md h-2/5 w-full mr-2;
   }
 }
