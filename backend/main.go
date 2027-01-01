@@ -12,7 +12,7 @@ func main() {
 	mux := http.NewServeMux()
 
 	mux.Handle("/", http.FileServer(http.Dir("./static")))
-	mux.HandleFunc("/ws", socket.MakeHandler(handlers.Handle))
+	mux.HandleFunc("/ws", socket.MakeHandler(handlers.Handle, handlers.HandleConnect))
 
 	log.Println("Listening on port 8080")
 	log.Fatal(http.ListenAndServe(":8080", mux))

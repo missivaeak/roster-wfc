@@ -15,6 +15,10 @@ function route(envelope: Envelope<MessageData>): Envelope<MessageData> | null {
       return handleErrorMessage(envelope.data);
     }
 
+    case "hydration": {
+      throw new Error("Not implemented");
+    }
+
     case "pong":
     case "ack": {
       return null;

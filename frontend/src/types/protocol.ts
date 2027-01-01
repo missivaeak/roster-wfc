@@ -11,7 +11,7 @@ Run go generate ./backend/... from the repository root after editing them.
  * MessageData is the payload of an envelope
  */
 export type MessageData = 
-    PingMessage | PongMessage | AckMessage | ErrorMessage;
+    HydrationMessage | PingMessage | PongMessage | AckMessage | ErrorMessage;
 /**
  * Envelope is a JSON object that contains a message and a type and metadata
  */
@@ -42,3 +42,20 @@ export interface AckMessage {
 export interface ErrorMessage {
   text: string;
 }
+/**
+ * HydrationMessage sends a row with the columns selected by the query.
+ */
+export interface HydrationMessage {
+  table: string;
+  id: string;
+  version: number /* int */;
+  columns: { [key: string]: any};
+}
+
+//////////
+// source: table_rows.go
+
+/**
+ * TableRow maps selected column names to their JSON values.
+ */
+export type TableRow = { [key: string]: any};
