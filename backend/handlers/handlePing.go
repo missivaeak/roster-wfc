@@ -6,7 +6,7 @@ import (
 	"github.com/missivaeak/roster-wfc/backend/protocol"
 )
 
-func HandlePing(pingMessage protocol.PingMessage) protocol.Envelope[protocol.PongMessage] {
+func handlePing(pingMessage protocol.PingMessage) protocol.Envelope[protocol.PongMessage] {
 	return protocol.Envelope[protocol.PongMessage]{
 		Type:      "pong",
 		Direction: "down",

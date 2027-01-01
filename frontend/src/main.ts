@@ -1,4 +1,6 @@
 // import Sortable, { type Options } from "sortablejs";
+import makeHandler from "./handlers/makeHandler";
+import connect from "./socket/connect";
 import "./style.css";
 import { assert } from "./utils/assert";
 
@@ -9,10 +11,11 @@ function main() {
   assert(rosterList);
   assert(availableList);
 
-  const listClasses = "bg-gray-300 dark:bg-gray-600 rounded-lg h-120 grid grid-flow-col grid-rows-10 gap-4 p-2";
-  // const listItemClasses = "bg-gray-100 dark:bg-gray-400 rounded-lg shadow-md grid content-center p-2";
-  rosterList.className = `${listClasses} slots-20-gray-200 dark:slots-20-gray-500`;
-  availableList.className = `${listClasses}`;
+  const { close } = connect(makeHandler);
+
+  document.addEventListener("unload", () => {
+    close();
+  });
 
   // const groupOptions = {
   //   name: "player",

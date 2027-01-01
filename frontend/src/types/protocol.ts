@@ -8,9 +8,9 @@ Run go generate ./backend/... from the repository root after editing them.
 */
 
 /**
- * Message is the payload of an envelope
+ * MessageData is the payload of an envelope
  */
-export type Message = 
+export type MessageData = 
     PingMessage | PongMessage | AckMessage | ErrorMessage;
 /**
  * Envelope is a JSON object that contains a message and a type and metadata
@@ -40,5 +40,5 @@ export interface AckMessage {
  * ErrorMessage is some kind of negative response
  */
 export interface ErrorMessage {
-  Text: string;
+  text: string;
 }

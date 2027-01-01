@@ -4,8 +4,8 @@ package protocol
 
 //go:generate go tool tygo generate
 
-// Message is the payload of an envelope
-type Message interface {
+// MessageData is the payload of an envelope
+type MessageData interface {
 	PingMessage | PongMessage | AckMessage | ErrorMessage
 }
 
@@ -28,5 +28,5 @@ type AckMessage struct{}
 
 // ErrorMessage is some kind of negative response
 type ErrorMessage struct {
-	Text string
+	Text string `json:"text"`
 }
