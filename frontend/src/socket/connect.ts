@@ -1,12 +1,20 @@
 import type { Envelope, PingMessage } from "../types/protocol";
 
+function getUrl() {
+  if (window.location.port === "8090") {
+    return "ws://localhost:8080/ws";
+  }
+
+  const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+  const host = window.location.host;
+
+  return `${protocol}//${host}/ws`;
+}
+
 export default function connect(
   makeHandler: (sendReply: (reply: string) => void) => (message: MessageEvent["data"]) => void,
 ) {
-  const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-  const host = window.location.host;
-  const url = window.location.port === "8090" ? "ws://localhost:8080/ws" : `${protocol}//${host}/ws`;
-  const socket = new WebSocket(url);
+  const socket = new WebSocket(getUrl());
 
   function sendReply(reply: string) {
     console.log("Sending message:", reply);
