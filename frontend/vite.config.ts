@@ -9,7 +9,7 @@ export default defineConfig({
   },
   plugins: [tailwindcss()],
   build: {
-    outDir: "../static",
+    outDir: "../../static",
     emptyOutDir: true,
   },
   root: "./src",
