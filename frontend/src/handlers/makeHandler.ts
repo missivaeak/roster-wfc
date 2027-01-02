@@ -1,6 +1,7 @@
-import type { Envelope, ErrorMessage, MessageData } from "../types/protocol";
+import type { Envelope, ErrorMessage, HydrationMessage, MessageData } from "../types/protocol";
 import { assert } from "../utils/assert";
 import handleErrorMessage from "./handleErrorMessage";
+import handleHydrationMessage from "./handleHydrationMessage";
 import handlePingMessage from "./handlePingMessage";
 
 function route(envelope: Envelope<MessageData>): Envelope<MessageData> | null {
@@ -16,7 +17,8 @@ function route(envelope: Envelope<MessageData>): Envelope<MessageData> | null {
     }
 
     case "hydration": {
-      throw new Error("Not implemented");
+      assert<Envelope<HydrationMessage>>(envelope, (envelope) => envelope.type === "hydration");
+      return handleHydrationMessage(envelope.data);
     }
 
     case "pong":

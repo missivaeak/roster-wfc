@@ -11,11 +11,7 @@ function main() {
   assert(rosterList);
   assert(availableList);
 
-  const { close } = connect(makeHandler);
-
-  document.addEventListener("unload", () => {
-    close();
-  });
+  const { close: _ } = connect(makeHandler);
 
   // const groupOptions = {
   //   name: "player",

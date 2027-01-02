@@ -51,11 +51,3 @@ export interface HydrationMessage {
   version: number /* int */;
   columns: { [key: string]: any};
 }
-
-//////////
-// source: table_rows.go
-
-/**
- * TableRow maps selected column names to their JSON values.
- */
-export type TableRow = { [key: string]: any};

@@ -1,4 +1,4 @@
-import type { Envelope, PingMessage } from "../types/protocol";
+// import type { Envelope, PingMessage } from "../types/protocol";
 
 function getUrl() {
   if (window.location.port === "8090") {
@@ -31,13 +31,13 @@ export default function connect(
 
   socket.addEventListener("open", (_event) => {
     console.log("WebSocket connection established");
-    const pingMessage: Envelope<PingMessage> = {
-      type: "ping",
-      id: crypto.randomUUID(),
-      direction: "up",
-      data: {},
-    };
-    sendReply(JSON.stringify(pingMessage, null, 2));
+    //  const pingMessage: Envelope<PingMessage> = {
+    //   type: "ping",
+    //   id: crypto.randomUUID(),
+    //   direction: "up",
+    //   data: {},
+    // };
+    // sendReply(JSON.stringify(pingMessage, null, 2));
   });
 
   function close() {
