@@ -11,7 +11,7 @@ Run go generate ./backend/... from the repository root after editing them.
  * MessageData is the payload of an envelope
  */
 export type MessageData = 
-    HydrationMessage | PingMessage | PongMessage | AckMessage | ErrorMessage;
+    EventHydration | PlayerHydration | Ping | Pong | Ack | Error;
 /**
  * Envelope is a JSON object that contains a message and a type and metadata
  */
@@ -22,32 +22,193 @@ export interface Envelope<T extends any> {
   data: T;
 }
 /**
- * PingMessage is a standard ping message
+ * Ping is a standard ping message
  */
-export interface PingMessage {
+export interface Ping {
 }
 /**
- * PongMessage is a standard pong message
+ * Pong is a standard pong message
  */
-export interface PongMessage {
+export interface Pong {
 }
 /**
- * AckMessage is an acknowledgement, a positive no op message
+ * Ack is a standard ack message
  */
-export interface AckMessage {
+export interface Ack {
 }
 /**
- * ErrorMessage is some kind of negative response
+ * Error is some kind of negative response
  */
-export interface ErrorMessage {
+export interface Error {
   text: string;
 }
 /**
- * HydrationMessage sends a row with the columns selected by the query.
+ * EventHydration sends a message with event and attendance data
  */
-export interface HydrationMessage {
-  table: string;
+export interface EventHydration extends EventView {
+}
+/**
+ * PlayerHydration sends player, chararcter and tag data
+ */
+export interface PlayerHydration extends PlayerView {
+}
+/**
+ * RaidHydration sends raid data
+ */
+export interface RaidHydration extends RaidView {
+}
+
+//////////
+// source: methods.go
+
+export type JSONFormatter = any;
+
+//////////
+// source: tables.go
+
+/**
+ * EventView is a struct for joined data about an event
+ */
+export interface EventView {
   id: string;
   version: number /* int */;
-  columns: { [key: string]: any};
+  date: string;
+  time: string;
+  size: number /* int */;
+  bossIds: string[];
+  attendances: Attendance[];
+}
+/**
+ * PlayerView is a struct for joined data about a player and characters
+ */
+export interface PlayerView {
+  id: string;
+  version: number /* int */;
+  name: string;
+  characters: CharacterView[];
+}
+/**
+ * CharacterView is a struct for joined data about a character
+ */
+export interface CharacterView {
+  id: string;
+  version: number /* int */;
+  name: string;
+  playerId: string;
+  class: string;
+  tags: Tag[];
+}
+/**
+ * RaidView is a struct for joined data about a raid
+ */
+export interface RaidView {
+  id: string;
+  version: number /* int */;
+  name: string;
+  bosses: BossView[];
+}
+/**
+ * BossView is a struct for joined data about a boss
+ */
+export interface BossView {
+  id: string;
+  version: number /* int */;
+  name: string;
+  raidId: string;
+  tags: Tag[];
+}
+/**
+ * Event is an event that players can attendance
+ */
+export interface Event {
+  id: string;
+  version: number /* int */;
+  date: string;
+  time: string;
+  size: number /* int */;
+}
+/**
+ * Raid is a raid which can have bosses assigned to it
+ */
+export interface Raid {
+  id: string;
+  version: number /* int */;
+  name: string;
+}
+/**
+ * Boss is a boss in the event
+ */
+export interface Boss {
+  id: string;
+  version: number /* int */;
+  name: string;
+  raidId: string;
+}
+/**
+ * EventBoss is a cross table of bosses for events
+ */
+export interface EventBoss {
+  id: string;
+  version: number /* int */;
+  eventID: string;
+  bossID: string;
+}
+/**
+ * BossTag is a tag for a boss, signifying a required tag for that boss
+ */
+export interface BossTag {
+  id: string;
+  version: number /* int */;
+  bossID: string;
+  tagID: string;
+}
+/**
+ * Tag is something a character can have that a boss requires
+ */
+export interface Tag {
+  id: string;
+  version: number /* int */;
+  name: string;
+  icon: string;
+  description: string;
+  amount: number /* int */;
+}
+/**
+ * CharacterTag is a cross table for assigning tags to characters
+ */
+export interface CharacterTag {
+  id: string;
+  version: number /* int */;
+  characterId: string;
+  tagId: string;
+}
+/**
+ * Attendance is a players attendance for an event
+ */
+export interface Attendance {
+  id: string;
+  version: number /* int */;
+  eventId: string;
+  characterId: string;
+  playerId: string;
+  raidBotStatus: string;
+  status: string;
+}
+/**
+ * Player is a player that can attend events and have characters, corresponds to discord user
+ */
+export interface Player {
+  id: string;
+  version: number /* int */;
+  name: string;
+}
+/**
+ * Character is owned by a player and can be assigned tags
+ */
+export interface Character {
+  id: string;
+  version: number /* int */;
+  name: string;
+  playerId: string;
+  class: string;
 }

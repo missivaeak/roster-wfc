@@ -1,24 +1,24 @@
-import type { Envelope, ErrorMessage, HydrationMessage, MessageData } from "../types/protocol";
+import type { Envelope, Error, EventHydration, MessageData } from "../types/protocol";
 import { assert } from "../utils/assert";
-import handleErrorMessage from "./handleErrorMessage";
-import handleHydrationMessage from "./handleHydrationMessage";
-import handlePingMessage from "./handlePingMessage";
+import handleErrorMessage from "./handleError";
+import handleEventHydration from "./handleEventHydration";
+import handlePingMessage from "./handlePing";
 
 function route(envelope: Envelope<MessageData>): Envelope<MessageData> | null {
   switch (envelope.type) {
     case "ping": {
-      assert<Envelope<ErrorMessage>>(envelope, (envelope) => envelope.type === "ping");
+      assert<Envelope<Error>>(envelope, (envelope) => envelope.type === "ping");
       return handlePingMessage(envelope.data);
     }
 
     case "error": {
-      assert<Envelope<ErrorMessage>>(envelope, (envelope) => envelope.type === "error");
+      assert<Envelope<Error>>(envelope, (envelope) => envelope.type === "error");
       return handleErrorMessage(envelope.data);
     }
 
-    case "hydration": {
-      assert<Envelope<HydrationMessage>>(envelope, (envelope) => envelope.type === "hydration");
-      return handleHydrationMessage(envelope.data);
+    case "eventHydration": {
+      assert<Envelope<EventHydration>>(envelope, (envelope) => envelope.type === "eventHydration");
+      return handleEventHydration(envelope.data);
     }
 
     case "pong":

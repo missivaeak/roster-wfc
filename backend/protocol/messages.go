@@ -6,7 +6,7 @@ package protocol
 
 // MessageData is the payload of an envelope
 type MessageData interface {
-	HydrationMessage | PingMessage | PongMessage | AckMessage | ErrorMessage
+	EventHydration | PlayerHydration | Ping | Pong | Ack | Error
 }
 
 // Envelope is a JSON object that contains a message and a type and metadata
@@ -17,24 +17,31 @@ type Envelope[T any] struct {
 	Data      T      `json:"data"`
 }
 
-// PingMessage is a standard ping message
-type PingMessage struct{}
+// Ping is a standard ping message
+type Ping struct{}
 
-// PongMessage is a standard pong message
-type PongMessage struct{}
+// Pong is a standard pong message
+type Pong struct{}
 
-// AckMessage is an acknowledgement, a positive no op message
-type AckMessage struct{}
+// Ack is a standard ack message
+type Ack struct{}
 
-// ErrorMessage is some kind of negative response
-type ErrorMessage struct {
+// Error is some kind of negative response
+type Error struct {
 	Text string `json:"text"`
 }
 
-// HydrationMessage sends a row with the columns selected by the query.
-type HydrationMessage struct {
-	Table   string         `json:"table"`
-	ID      string         `json:"id"`
-	Version int            `json:"version"`
-	Columns map[string]any `json:"columns"`
+// EventHydration sends a message with event and attendance data
+type EventHydration struct {
+	EventView `tstype:",extends"`
+}
+
+// PlayerHydration sends player, chararcter and tag data
+type PlayerHydration struct {
+	PlayerView `tstype:",extends"`
+}
+
+// RaidHydration sends raid data
+type RaidHydration struct {
+	RaidView `tstype:",extends"`
 }

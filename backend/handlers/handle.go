@@ -30,18 +30,18 @@ func route(message []byte) ([]byte, error) {
 
 	switch envelope.Type {
 	case "ping":
-		var pingMessage protocol.PingMessage
+		var pingMessage protocol.Ping
 		if err := json.Unmarshal(envelope.Data, &pingMessage); err != nil {
 			return nil, err
 		}
 		return handlePing(pingMessage).FormatJSON()
 	}
 
-	return protocol.Envelope[protocol.ErrorMessage]{
+	return protocol.Envelope[protocol.Error]{
 		Type:      "error",
 		ID:        uuid.New().String(),
 		Direction: "down",
-		Data: protocol.ErrorMessage{
+		Data: protocol.Error{
 			Text: fmt.Sprint("Unknown message type: ", envelope.Type),
 		},
 	}.FormatJSON()

@@ -8,96 +8,91 @@ import (
 )
 
 func HandleConnect() ([][]byte, error) {
-	hydrationMessages := []protocol.Envelope[protocol.HydrationMessage]{
-		{
-			Type:      "hydration",
-			ID:        uuid.New().String(),
-			Direction: "down",
-			Data: protocol.HydrationMessage{
-				Version: 1,
-				Table:   "event",
-				ID:      "1",
-				Columns: map[string]any{
-					"date": "2028-01-01",
-					"time": "20:00:00",
-				},
-			},
-		},
-		{
-			Type:      "hydration",
-			ID:        uuid.New().String(),
-			Direction: "down",
-			Data: protocol.HydrationMessage{
-				Version: 1,
-				Table:   "assignment",
-				ID:      "1",
-				Columns: map[string]any{
-					"event_id":     "1",
-					"player_id":    "1",
-					"character_id": "1",
-				},
-			},
-		},
-		{
-			Type:      "hydration",
-			ID:        uuid.New().String(),
-			Direction: "down",
-			Data: protocol.HydrationMessage{
-				Version: 1,
-				Table:   "player",
-				ID:      "1",
-				Columns: map[string]any{},
-			},
-		},
-		{
-			Type:      "hydration",
-			ID:        uuid.New().String(),
-			Direction: "down",
-			Data: protocol.HydrationMessage{
-				Version: 1,
-				Table:   "character",
-				ID:      "1",
-				Columns: map[string]any{
-					"player_id": "1",
-					"class":     "warrior",
-				},
-			},
-		},
-		{
-			Type:      "hydration",
-			ID:        uuid.New().String(),
-			Direction: "down",
-			Data: protocol.HydrationMessage{
-				Version: 1,
-				Table:   "tag",
-				ID:      "1",
-				Columns: map[string]any{
-					"character_id": "1",
-					"type":         "spec",
-					"value":        "arms",
-				},
-			},
-		},
-		{
-			Type:      "hydration",
-			ID:        uuid.New().String(),
-			Direction: "down",
-			Data: protocol.HydrationMessage{
-				Version: 1,
-				Table:   "tag",
-				ID:      "2",
-				Columns: map[string]any{
-					"character_id": "1",
-					"type":         "role",
-					"value":        "melee",
+	raidHydration := protocol.Envelope[protocol.RaidHydration]{
+		Type:      "raidHydration",
+		ID:        uuid.New().String(),
+		Direction: "down",
+		Data: protocol.RaidHydration{
+			ID:      "1",
+			Version: 1,
+			Bosses: []protocol.BossView{
+				{
+					ID:      "1",
+					Version: 1,
+					Name:    "Onyxia",
+					RaidID:  "1",
+					Tags: []protocol.Tag{
+						{
+							ID:          "1",
+							Version:     1,
+							Name:        "Tank",
+							Icon:        "tank",
+							Description: "Tank",
+							Amount:      2,
+						},
+					},
 				},
 			},
 		},
 	}
 
+	playerHydration := protocol.Envelope[protocol.PlayerHydration]{
+		Type:      "playerHydration",
+		ID:        uuid.New().String(),
+		Direction: "down",
+		Data: protocol.PlayerHydration{
+			ID:      "1",
+			Version: 1,
+			Name:    "Player 1",
+			Characters: []protocol.CharacterView{
+				{
+					ID:      "1",
+					Version: 1,
+					Name:    "Character 1",
+					Class:   "Warrior",
+					Tags: []protocol.Tag{
+						{
+							ID:          "1",
+							Version:     1,
+							Name:        "Tank",
+							Icon:        "tank",
+							Description: "Tank",
+							Amount:      1,
+						},
+					},
+				},
+			},
+		},
+	}
+
+	eventHydration := protocol.Envelope[protocol.EventHydration]{
+		Type:      "eventHydration",
+		ID:        uuid.New().String(),
+		Direction: "down",
+		Data: protocol.EventHydration{
+			ID:      "1",
+			Version: 1,
+			Date:    "2023-03-01",
+			Time:    "12:00:00",
+			Size:    20,
+			Attendances: []protocol.Attendance{
+				{
+					ID:            "1",
+					Version:       1,
+					EventID:       "1",
+					CharacterID:   "1",
+					PlayerID:      "1",
+					RaidBotStatus: "signed",
+					Status:        "available",
+				},
+			},
+			BossIDs: []string{"1"},
+		},
+	}
+
 	return lo.MapErr(
-		hydrationMessages,
-		func(item protocol.Envelope[protocol.HydrationMessage], index int) ([]byte, error) {
+		[]protocol.JSONFormatter{raidHydration, playerHydration, eventHydration},
+		func(item protocol.JSONFormatter, _ int) ([]byte, error) {
 			return item.FormatJSON()
 		},
 	)
